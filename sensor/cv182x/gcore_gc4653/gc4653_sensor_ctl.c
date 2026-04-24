@@ -17,7 +17,7 @@
 
 static void gc4653_linear_1440p30_init(VI_PIPE ViPipe);
 
-CVI_U8 gc4653_i2c_addr = 0x10;
+CVI_U8 gc4653_i2c_addr = 0x29;
 const CVI_U32 gc4653_addr_byte = 2;
 const CVI_U32 gc4653_data_byte = 1;
 static int g_fd[VI_MAX_PIPE_NUM] = {[0 ... (VI_MAX_PIPE_NUM - 1)] = -1};
@@ -208,39 +208,31 @@ void gc4653_exit(VI_PIPE ViPipe)
 
 static void gc4653_linear_1440p30_init(VI_PIPE ViPipe)
 {
-	delay_ms(10);
-	/****system****/
 	gc4653_write_register(ViPipe, 0x03fe, 0xf0);
 	gc4653_write_register(ViPipe, 0x03fe, 0x00);
 	gc4653_write_register(ViPipe, 0x0317, 0x00);
 	gc4653_write_register(ViPipe, 0x0320, 0x77);
 	gc4653_write_register(ViPipe, 0x0324, 0xc8);
 	gc4653_write_register(ViPipe, 0x0325, 0x06);
-	gc4653_write_register(ViPipe, 0x0326, 0x60);
+	gc4653_write_register(ViPipe, 0x0326, 0x6c);
 	gc4653_write_register(ViPipe, 0x0327, 0x03);
 	gc4653_write_register(ViPipe, 0x0334, 0x40);
-	gc4653_write_register(ViPipe, 0x0336, 0x60);
+	gc4653_write_register(ViPipe, 0x0336, 0x6c);
 	gc4653_write_register(ViPipe, 0x0337, 0x82);
 	gc4653_write_register(ViPipe, 0x0315, 0x25);
 	gc4653_write_register(ViPipe, 0x031c, 0xc6);
-	/****************************************/
-	/*frame structure*/
-	/****************************************/
 	gc4653_write_register(ViPipe, 0x0287, 0x18);
 	gc4653_write_register(ViPipe, 0x0084, 0x00);
 	gc4653_write_register(ViPipe, 0x0087, 0x50);
 	gc4653_write_register(ViPipe, 0x029d, 0x08);
 	gc4653_write_register(ViPipe, 0x0290, 0x00);
-	/**********AHD 30 other need change ******************/
 	gc4653_write_register(ViPipe, 0x0340, 0x05);
 	gc4653_write_register(ViPipe, 0x0341, 0xdc);
 	gc4653_write_register(ViPipe, 0x0345, 0x06);
 	gc4653_write_register(ViPipe, 0x034b, 0xb0);
-	gc4653_write_register(ViPipe, 0x0352, 0x08);
-	gc4653_write_register(ViPipe, 0x0354, 0x08);
-	/****************************************/
-	/*ANALOG CIRCUIT*/
-	/****************************************/
+
+	gc4653_write_register(ViPipe, 0x0352, 0x06);
+	gc4653_write_register(ViPipe, 0x0354, 0x07);
 	gc4653_write_register(ViPipe, 0x02d1, 0xe0);
 	gc4653_write_register(ViPipe, 0x0223, 0xf2);
 	gc4653_write_register(ViPipe, 0x0238, 0xa4);
@@ -255,9 +247,9 @@ static void gc4653_linear_1440p30_init(VI_PIPE ViPipe)
 	gc4653_write_register(ViPipe, 0x0219, 0x09);
 	gc4653_write_register(ViPipe, 0x023f, 0x2d);
 	gc4653_write_register(ViPipe, 0x0518, 0x00);
-	gc4653_write_register(ViPipe, 0x0519, 0x01);
-	gc4653_write_register(ViPipe, 0x0515, 0x08);
-	gc4653_write_register(ViPipe, 0x02d9, 0x3f);
+	gc4653_write_register(ViPipe, 0x0519, 0x1e);
+	gc4653_write_register(ViPipe, 0x0515, 0x30);
+	gc4653_write_register(ViPipe, 0x02d9, 0x5c);
 	gc4653_write_register(ViPipe, 0x02da, 0x02);
 	gc4653_write_register(ViPipe, 0x02db, 0xe8);
 	gc4653_write_register(ViPipe, 0x02e6, 0x20);
@@ -312,54 +304,35 @@ static void gc4653_linear_1440p30_init(VI_PIPE ViPipe)
 	gc4653_write_register(ViPipe, 0x0277, 0xc0);
 	gc4653_write_register(ViPipe, 0x0276, 0xc0);
 	gc4653_write_register(ViPipe, 0x0239, 0xc0);
-	/*exp*/
 	gc4653_write_register(ViPipe, 0x0202, 0x05);
-	gc4653_write_register(ViPipe, 0x0203, 0x46);
-	/*gain*/
+	gc4653_write_register(ViPipe, 0x0203, 0xd0);
 	gc4653_write_register(ViPipe, 0x0205, 0xc0);
 	gc4653_write_register(ViPipe, 0x02b0, 0x68);
-	/*dpc*/
 	gc4653_write_register(ViPipe, 0x0002, 0xa9);
 	gc4653_write_register(ViPipe, 0x0004, 0x01);
-	/*dark_sun*/
 	gc4653_write_register(ViPipe, 0x021a, 0x98);
 	gc4653_write_register(ViPipe, 0x0266, 0xa0);
 	gc4653_write_register(ViPipe, 0x0020, 0x01);
 	gc4653_write_register(ViPipe, 0x0021, 0x03);
 	gc4653_write_register(ViPipe, 0x0022, 0x00);
 	gc4653_write_register(ViPipe, 0x0023, 0x04);
-	/****************************************/
-	/*mipi*/
-	/****************************************/
-	/***********   AHD 30 ******************/
-	/*30fps*/
+
 	gc4653_write_register(ViPipe, 0x0342, 0x06);
 	gc4653_write_register(ViPipe, 0x0343, 0x40);
-	/*30fps*/
 	gc4653_write_register(ViPipe, 0x03fe, 0x10);
 	gc4653_write_register(ViPipe, 0x03fe, 0x00);
 	gc4653_write_register(ViPipe, 0x0106, 0x78);
 	gc4653_write_register(ViPipe, 0x0108, 0x0c);
 	gc4653_write_register(ViPipe, 0x0114, 0x01);
-#ifdef CONFIG_PM_SLEEP
-	gc4653_write_register(ViPipe, 0x0115, 0x10);
-#else
-	gc4653_write_register(ViPipe, 0x0115, 0x12);
-#endif
+	gc4653_write_register(ViPipe, 0x0115, 0x10); //0x12 coninute mode, 0x10 no-continue mode
 	gc4653_write_register(ViPipe, 0x0180, 0x46);
 	gc4653_write_register(ViPipe, 0x0181, 0x30);
 	gc4653_write_register(ViPipe, 0x0182, 0x05);
 	gc4653_write_register(ViPipe, 0x0185, 0x01);
 	gc4653_write_register(ViPipe, 0x03fe, 0x10);
 	gc4653_write_register(ViPipe, 0x03fe, 0x00);
-	gc4653_write_register(ViPipe, 0x0100, 0x09);
-	// 0x008e = 0x00, which means disabling bayer transformation when flip/mirroring
-	//gc4653_write_register(ViPipe, 0x008e, 0x00);
-	//fix FPN
-	gc4653_write_register(ViPipe, 0x0277, 0x38);
-	gc4653_write_register(ViPipe, 0x0276, 0xc0);
-	gc4653_write_register(ViPipe, 0x000f, 0x10);
-	gc4653_write_register(ViPipe, 0x0059, 0x00);//close dither
+	gc4653_write_register(ViPipe, 0x000f, 0x00);
+	gc4653_write_register(ViPipe, 0x0100, 0x09); //stream on
 	//otp
 	gc4653_write_register(ViPipe, 0x0080, 0x02);
 	gc4653_write_register(ViPipe, 0x0097, 0x0a);
@@ -378,6 +351,7 @@ static void gc4653_linear_1440p30_init(VI_PIPE ViPipe)
 	gc4653_write_register(ViPipe, 0x05be, 0x01);
 	gc4653_write_register(ViPipe, 0x0317, 0x00);
 	gc4653_write_register(ViPipe, 0x0a67, 0x00);
+	gc4653_write_register(ViPipe, 0x0000, 0x00);  // end flag
 
 	gc4653_default_reg_init(ViPipe);
 	delay_ms(10);
